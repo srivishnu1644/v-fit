@@ -1,8 +1,23 @@
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { LogOut, User, Dumbbell, Target, TrendingUp, Calendar, Heart, ShoppingCart } from "lucide-react";
+import {
+  LogOut,
+  User,
+  Dumbbell,
+  Target,
+  TrendingUp,
+  Calendar,
+  Heart,
+  ShoppingCart,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import {
@@ -30,10 +45,8 @@ export const Dashboard = () => {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
 
-  // ADD: Record session/visit for current user
   useCreateSession(user?.id);
 
-  // Mock data for the chart
   const chartData = [
     { date: "Mon", target: 2200, burnt: 1800 },
     { date: "Tue", target: 2200, burnt: 2100 },
@@ -63,7 +76,11 @@ export const Dashboard = () => {
           <div className="flex items-center gap-2">
             <Dumbbell className="w-8 h-8 text-purple-400" />
             <h1 className="text-2xl font-bold text-white">
-              THE <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">VIGORS</span> CLUB
+              THE{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+                VIGORS
+              </span>{" "}
+              CLUB
             </h1>
           </div>
           <div className="flex items-center gap-2">
@@ -87,10 +104,15 @@ export const Dashboard = () => {
           </CardHeader>
           <CardContent>
             <blockquote className="text-center text-lg text-white italic">
-              "The pain you feel today will be the strength you feel tomorrow. Every rep, every set, every drop of sweat is building the warrior within you."
+              "The pain you feel today will be the strength you feel tomorrow.
+              Every rep, every set, every drop of sweat is building the warrior
+              within you."
             </blockquote>
             <div className="flex justify-center mt-4">
-              <Badge variant="outline" className="border-cyan-500/40 text-cyan-400">
+              <Badge
+                variant="outline"
+                className="border-cyan-500/40 text-cyan-400"
+              >
                 <Calendar className="w-4 h-4 mr-1" />
                 Day 1 of Your Journey
               </Badge>
@@ -103,13 +125,19 @@ export const Dashboard = () => {
           {/* Welcome Section (left side) */}
           <div className="text-center md:text-left">
             <h2 className="text-4xl font-bold text-white mb-2">
-              READY TO <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">DOMINATE</span>?
+              READY TO{" "}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
+                DOMINATE
+              </span>
+              ?
             </h2>
-            <p className="text-xl text-gray-300">Your transformation journey starts here, warrior.</p>
+            <p className="text-xl text-gray-300">
+              Your transformation journey starts here, warrior.
+            </p>
           </div>
           {/* Start Workout Button (right side) */}
           <Button
-            onClick={() => navigate('/training-options')}
+            onClick={() => navigate("/training-options")}
             className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold px-6 py-3"
           >
             START
@@ -127,10 +155,10 @@ export const Dashboard = () => {
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <Button 
+              <Button
                 variant="outline"
                 className="border-purple-600 text-purple-300 hover:text-white hover:bg-purple-950 transition"
-                onClick={() => navigate('/profile')}
+                onClick={() => navigate("/profile")}
               >
                 View Profile
               </Button>
@@ -179,16 +207,16 @@ export const Dashboard = () => {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button 
+              <Button
                 className="w-full bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 mb-2"
-                onClick={() => navigate('/goals')}
+                onClick={() => navigate("/goals")}
               >
                 VIEW/SET GOALS
               </Button>
               <Button
                 variant="outline"
                 className="w-full border-blue-400 text-blue-300 hover:bg-blue-950"
-                onClick={() => navigate('/goals-reports')}
+                onClick={() => navigate("/goals-reports")}
               >
                 View Goals Report
               </Button>
@@ -207,9 +235,9 @@ export const Dashboard = () => {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Button 
+              <Button
                 className="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
-                onClick={() => navigate('/progress')}
+                onClick={() => navigate("/progress")}
               >
                 VIEW PROGRESS
               </Button>
@@ -229,16 +257,16 @@ export const Dashboard = () => {
             </CardHeader>
             <CardContent>
               <div className="flex flex-col gap-3">
-                <Button 
+                <Button
                   className="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
-                  onClick={() => navigate('/health')}
+                  onClick={() => navigate("/health")}
                 >
                   VIEW
                 </Button>
                 <Button
                   variant="outline"
                   className="w-full border-green-400 text-green-300 hover:bg-green-950"
-                  onClick={() => navigate('/bmi-reports')}
+                  onClick={() => navigate("/bmi-reports")}
                 >
                   View BMI Report
                 </Button>
@@ -260,7 +288,7 @@ export const Dashboard = () => {
             <CardContent>
               <Button
                 className="w-full bg-gradient-to-r from-orange-600 to-yellow-600 hover:from-orange-700 hover:to-yellow-700"
-                onClick={() => navigate('/my-cart')}
+                onClick={() => navigate("/my-cart")}
               >
                 EXPLORE ACCESSORIES
               </Button>

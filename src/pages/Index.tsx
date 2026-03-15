@@ -10,25 +10,27 @@ import { motion } from "framer-motion";
 
 const Index = () => {
   const { user } = useAuth();
-  const [currentView, setCurrentView] = useState<'home' | 'login' | 'signup' | 'welcome' | 'dashboard'>('home');
+  const [currentView, setCurrentView] = useState<
+    "home" | "login" | "signup" | "welcome" | "dashboard"
+  >("home");
 
-  const handleDiscoverClick = () => setCurrentView('login');
-  const handleBackToHome = () => setCurrentView('home');
-  const handleShowSignup = () => setCurrentView('signup');
-  const handleShowLogin = () => setCurrentView('login');
-  const handleLogin = () => setCurrentView('welcome');
-  const handleSignup = () => setCurrentView('welcome');
+  const handleDiscoverClick = () => setCurrentView("login");
+  const handleBackToHome = () => setCurrentView("home");
+  const handleShowSignup = () => setCurrentView("signup");
+  const handleShowLogin = () => setCurrentView("login");
+  const handleLogin = () => setCurrentView("welcome");
+  const handleSignup = () => setCurrentView("welcome");
   const handleWelcomeComplete = () => {
-    setCurrentView('dashboard');
+    setCurrentView("dashboard");
   };
 
-  if (currentView === 'welcome') {
+  if (currentView === "welcome") {
     return <WelcomeVideo onComplete={handleWelcomeComplete} />;
   }
 
-  if (currentView === 'signup') {
+  if (currentView === "signup") {
     return (
-      <Signup 
+      <Signup
         onBack={handleBackToHome}
         onSignIn={handleShowLogin}
         onSignUp={handleSignup}
@@ -36,9 +38,9 @@ const Index = () => {
     );
   }
 
-  if (currentView === 'login') {
+  if (currentView === "login") {
     return (
-      <Login 
+      <Login
         onBack={handleBackToHome}
         onSignUp={handleShowSignup}
         onLogin={handleLogin}
@@ -46,7 +48,7 @@ const Index = () => {
     );
   }
 
-  if (currentView === 'dashboard') {
+  if (currentView === "dashboard") {
     return (
       <motion.div
         initial={{ opacity: 0 }}
@@ -60,15 +62,10 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      <BackgroundPaths 
-      title="THE VIGORS CLUB" 
-      onDiscoverClick={handleDiscoverClick} 
-    />
-      {!user && (
-        <section id="auth-section" className="py-20">
-          <Auth />
-        </section>
-      )}
+      <BackgroundPaths
+        title="THE VIGORS CLUB"
+        onDiscoverClick={handleDiscoverClick}
+      />
     </div>
   );
 };
